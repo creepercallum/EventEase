@@ -1,0 +1,77 @@
+@page "/event/{id:int}"
+@using EventEase.Models
+@using EventEase.Layout
+@using EventEase.Services
+@inject UserSessionService Session
+@inject AttendanceService Attendance
+
+@inject UserSessionService Session
+@inject AttendanceService Attendance
+
+<button @onclick="RegisterAttendance">Attend</button>
+
+@if (attendees.Any())
+{
+    <h4>Attendees:</h4>
+    <ul>
+        @foreach (var email in attendees)
+        {
+            <li>@email</li>
+        }
+    </ul>
+}
+
+<p>Loading event with ID: @id</p>
+
+@if (eventModel != null)
+{
+    // show details
+}
+else
+{
+    <p class="text-danger">Event not found. <a href="/events">Back to Events</a></p>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private EventModel? eventModel;
+    private List<string> attendees = new();
+
+    protected override void OnInitialized()
+    {
+        var allEvents = GetMockEvents();
+        eventModel = allEvents.FirstOrDefault(e => e.Id == id);
+        attendees = Attendance.GetAttendees(id);
+    }
+
+    private void RegisterAttendance()
+    {
+        if (Session.IsRegistered)
+        {
+            Attendance.Register(id, Session.Email!);
+            attendees = Attendance.GetAttendees(id);
+        }
+    }
+
+    private List<EventModel> GetMockEvents() => new()
+    {
+        new EventModel { Id = 1, Name = "Tech Conference", Date = DateTime.Now.AddDays(10), Location = "London" },
+        new EventModel { Id = 2, Name = "Startup Meetup", Date = DateTime.Now.AddDays(20), Location = "Manchester" }
+    };
+}
+
+
+<h2>Event Details</h2>
+
+@if (eventModel != null)
+{
+    <p><strong>Name:</strong> @eventModel.Name</p>
+    <p><strong>Date:</strong> @eventModel.Date.ToShortDateString()</p>
+    <p><strong>Location:</strong> @eventModel.Location</p>
+}
+else
+{
+    <p class="text-danger">Event not found. <a href="/events">Back to Events</a></p>
+}

@@ -1,0 +1,36 @@
+@page "/register"
+@using EventEase.Models
+@using EventEase.Services
+@using System.ComponentModel.DataAnnotations
+@inject NavigationManager Navigation
+@inject UserSessionService Session
+
+<EditForm Model="@registration" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Name:</label>
+        <InputText @bind-Value="registration.Name" />
+        <ValidationMessage For="@(() => registration.Name)" />
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="registration.Email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+    </div>
+
+    <button type="submit">Register</button>
+</EditForm>
+
+@code {
+    private RegistrationModel registration = new();
+
+    private void HandleValidSubmit()
+    {
+        Session.Name = registration.Name;
+        Session.Email = registration.Email;
+        Navigation.NavigateTo("/events");
+    }
+}

@@ -1,0 +1,23 @@
+@using EventEase.Layout
+@using EventEase.Models
+@using EventEase.Services
+@using Microsoft.AspNetCore.Components
+
+@if (Event != null)
+{
+    <div class="event-card">
+        <h3>@(Event.Name ?? "Unnamed Event")</h3>
+        <p><strong>Date:</strong> @(Event.Date != default ? Event.Date.ToShortDateString() : "TBD")</p>
+        <p><strong>Location:</strong> @(Event.Location ?? "Unknown")</p>
+        <a href="@($"/event/{Event.Id}")">View Details</a>
+    </div>
+}
+else
+{
+    <p>Invalid event data.</p>
+}
+
+@code {
+    [Parameter]
+    public EventModel? Event { get; set; }
+}

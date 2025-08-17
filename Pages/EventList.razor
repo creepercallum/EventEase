@@ -1,0 +1,19 @@
+@page "/events"
+@using EventEase.Models
+@using EventEase.Layout
+@using EventEase.Services
+
+<h2>Upcoming Events</h2>
+
+@foreach (var evt in events)
+{
+    <EventCard Event="evt" />
+}
+
+@code {
+    private List<EventModel> events = new()
+    {
+        new EventModel { Id = 1, Name = "Tech Conference", Date = DateTime.Now.AddDays(10), Location = "London" },
+        new EventModel { Id = 2, Name = "Startup Meetup", Date = DateTime.Now.AddDays(20), Location = "Manchester" }
+    };
+}
